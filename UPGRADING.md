@@ -120,6 +120,8 @@ or setting the note is about, for you or an AI coding agent to run.
 - The PHP searches skip `vendor` and every folder named `lib`. If your own
   code is in a folder named `lib`, search that folder too: put its path in
   place of the `.` at the end and remove `--exclude-dir=lib`.
+- A match is a line to check, not always a line to change. The note above
+  each search says which code needs a change.
 - A match in a file from the CMS zip needs no change. The upgrade
   replaces it.
 
@@ -160,7 +162,7 @@ or setting the note is about, for you or an AI coding agent to run.
 >   untrusted input.
 >
 >   ```bash
->   grep -rn --include='*.php' --exclude-dir=vendor --exclude-dir=lib 'HTTP_HOST' .
+>   grep -rn --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude=cron.php 'HTTP_HOST' .
 >   ```
 
 #### For site owners
@@ -282,7 +284,7 @@ or setting the note is about, for you or an AI coding agent to run.
 >   fields (older ones store Show For as `adminOnly`):
 >
 >   ```bash
->   grep -rlE "'showFor' *=> *'[^']+'|'adminOnly' *=> *'?[12]" cmsb/data/schema/
+>   grep -rlE --exclude='accounts.schema.php*' "'showFor' *=> *'[^']+'|'adminOnly' *=> *'?[12]" cmsb/data/schema/
 >   ```
 >
 >   The field name is the key a few lines above `showFor` or `adminOnly`.
@@ -354,7 +356,7 @@ or setting the note is about, for you or an AI coding agent to run.
 >     a plugin that also runs on 3.x)
 >
 >   ```bash
->   grep -rnE --include='*.php' --include='*.js' --exclude-dir=vendor --exclude-dir=lib 'pluginAction_(addHandler|getLink)|_pluginAction\b' .
+>   grep -rnE --include='*.php' --include='*.js' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=developerConsole --exclude-dir=offlineMode --exclude='_example_*.php' 'pluginAction_(addHandler|getLink)|_pluginAction\b' .
 >   ```
 >
 > - **A `data-method="post"` link only posts when its `href` starts with `?`
@@ -363,7 +365,7 @@ or setting the note is about, for you or an AI coding agent to run.
 >   links and files in this folder" and isn't sent.
 >
 >   ```bash
->   grep -rn --include='*.php' --include='*.js' --exclude-dir=vendor --exclude-dir=lib 'data-method' .
+>   grep -rn --include='*.php' --include='*.js' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=developerConsole --exclude-dir=offlineMode --exclude='_example_*.php' 'data-method' .
 >   ```
 >
 > - **`removeUpload()`** takes the table and field as its 4th and 5th
@@ -480,9 +482,9 @@ grep -rniE --include='*.php' --exclude-dir=vendor --exclude-dir=lib 'function\s+
 >   [SmartArray's notes][smartarray-v300].
 >
 >   ```bash
->   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib -e '->\w+ \?\?' .
+>   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=api --exclude-dir=developerConsole -e '->\w+ \?\?' .
 >   # also isset() and empty() on row fields; this one lists many lines that don't change
->   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=3rdParty '(isset|empty)\(\$\w+->\w+' .
+>   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=api --exclude-dir=3rdParty '(isset|empty)\(\$\w+->\w+' .
 >   ```
 >
 > - **`->nl2br()` returns a plain string,** so a call chained after it is a
