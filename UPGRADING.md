@@ -482,9 +482,9 @@ grep -rniE --include='*.php' --exclude-dir=vendor --exclude-dir=lib 'function\s+
 >   [SmartArray's notes][smartarray-v300].
 >
 >   ```bash
->   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=api --exclude-dir=developerConsole -e '->\w+ \?\?' .
+>   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=developerConsole --exclude='mcp*.php' -e '->\w+ \?\?' .
 >   # also isset() and empty() on row fields; this one lists many lines that don't change
->   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=api --exclude-dir=3rdParty '(isset|empty)\(\$\w+->\w+' .
+>   grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=3rdParty --exclude='mcp*.php' '(isset|empty)\(\$\w+->\w+' .
 >   ```
 >
 > - **`->nl2br()` returns a plain string,** so a call chained after it is a
