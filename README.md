@@ -7,6 +7,8 @@ files developers reference most:
 
 - [CHANGELOG.md](CHANGELOG.md) - release history, requirements, and what changed per version
 - [UPGRADING.md](UPGRADING.md) - what to check when upgrading: requirements, behavior changes, and custom-code notes
+- [INSTALL.md](INSTALL.md) - requirements, install steps, and moving a site to a new server
+- [docs/archive/](docs/archive/) - changelogs for versions 1.x to 3.x, and upgrade notes for 3.x
 
 ## Related Libraries
 

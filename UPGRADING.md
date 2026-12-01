@@ -26,7 +26,7 @@ problem after the upgrade, in the rare case one shows up:
 1. **Skim the notes** - read the bold line of each note under
    [Version-Specific Changes](#version-specific-changes). A few changes
    have to be made before you upload, and a few show no error afterward.
-2. **Back up** - create a Website Backup under Admin > Backup & Restore. On
+2. **Back up** - create a Website Backup under `Admin → Backup & Restore`. On
    versions before 3.69, back up the database and the website files
    yourself manually.
 3. **Upload** - upload the new version's files over your old files.
@@ -34,7 +34,7 @@ problem after the upgrade, in the rare case one shows up:
    you open runs the upgrade, and website logins don't work until it has.
 5. **Test** - click around the CMS and the website, or run a link checker
    on the website.
-6. **Check for errors** - fix any errors listed in Admin > Developer Log,
+6. **Check for errors** - fix any errors listed in `Admin → Developer Log`,
    and check it again the next day.
 
 ---
@@ -53,9 +53,10 @@ refuses the admin login, see
 2. **Read the notes** - [Library Upgrades](#library-upgrades), then every
    version section newer than yours. Some changes have to be made before
    you upload.
-3. **Back up the database** - Admin > Backup & Restore > Database Backup >
-   Backup (saved in `/cmsb/data/backups/`), or phpMyAdmin for a very large
-   database or an older CMS version.
+3. **Back up the database** -
+   `Admin → Backup & Restore → Database Backup → Backup` (saved in
+   `/cmsb/data/backups/`), or phpMyAdmin for a very large database or an
+   older CMS version.
 4. **Back up your files** - download `/cmsb/` and your uploads folder.
 5. **Upload the new version** - everything under `/cmsb/` in the zip, over
    your old files. Your data files aren't changed.
@@ -63,13 +64,13 @@ refuses the admin login, see
    you open runs the upgrade, and website logins don't work until it has.
    The page reloads while the upgrade runs.
 7. **Test** - click around the CMS and the website, or run a link checker.
-   Fix any errors in Admin > Developer Log, and check it again the next
+   Fix any errors in `Admin → Developer Log`, and check it again the next
    day.
 
-### "INTERNAL SERVER ERROR" after upgrading
+### "Internal Server Error" After Upgrading
 
-Some servers don't support the optional config files in `/cmsb/`. Try
-these in order until the errors stop:
+Most servers support the optional config files in `/cmsb/`, but some don't.
+If you see this error, try these in order until it stops:
 
 1. Rename `/cmsb/php.ini` to `php.ini.disabled`
 2. Rename `/cmsb/.htaccess` to `.htaccess.disabled`
@@ -141,7 +142,7 @@ or setting the note is about, for you or an AI coding agent to run.
 #### For server admins and site owners: Trusted hosts
 
 > The CMS now only accepts the domain names you've set: the one in the
-> Program URL, and those under Admin > General Settings > Trusted Hosts.
+> Program URL, and those under `Admin → General Settings → Trusted Hosts`.
 > For any other domain, it uses the Program URL's domain instead. Most
 > sites don't need to do anything.
 >
@@ -173,17 +174,18 @@ or setting the note is about, for you or an AI coding agent to run.
 >     iframes from sites not listed under Allowed embeds (default: YouTube,
 >     Vimeo and Google Maps; add others there).
 >   - If editors need to keep saving this HTML, turn off "Prevent saving"
->     under Admin > Advanced Settings > Security Settings > Content
->     Filtering. "check existing" on that page lists every record affected.
+>     under `Admin → Advanced Settings → Security Settings → Content Filtering`.
+>     "check existing" on that page lists every record affected.
 >
 > - **Links into the admin from outside the CMS show a page first.** A
 >   link with values (`?menu=news&action=edit&num=5`) from another site,
 >   your own website, an email or a bookmark opens only after a click on
 >   "I trust this link".
->   - **The upgrade turns Check Referer on** (Admin > Advanced Settings >
->     Security Settings), including on sites that had it off. If logins
->     fail with "A form submission from an external source has been
->     detected", set `checkReferer` to `0` in your settings file.
+>   - **The upgrade turns Check Referer on**
+>     (`Admin → Advanced Settings → Security Settings`), including on sites
+>     that had it off. If logins fail with "A form submission from an
+>     external source has been detected", set `checkReferer` to `0` in your
+>     settings file.
 >
 > - **LastPass on account pages:** if LastPass fills your own login into
 >   an account record, turn on its "Respect AutoComplete=off" setting.
@@ -321,7 +323,7 @@ or setting the note is about, for you or an AI coding agent to run.
 >   checks the file that calls `saveUpload()` or `mysql_get_query()` for
 >   known unsafe patterns, where a request value is added to a query
 >   without escaping it. A match shows "This page needs to be updated by
->   the website owner before it can be used." and Admin > Developer Log
+>   the website owner before it can be used." and `Admin → Developer Log`
 >   names the file and says how to fix it ("Potentially unsafe SQL pattern
 >   in ..."). A page logged as "Potentially unsafe pattern in ..." still
 >   runs: the entry says what to review. It's logged once a day for each

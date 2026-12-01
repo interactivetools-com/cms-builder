@@ -1,10 +1,10 @@
-# Changelog
+# CMS Builder Changelog
 
 View this file online: https://github.com/interactivetools-com/cms-builder/blob/main/CHANGELOG.md
 
 ## 4.0.0 - 2026-11-30 (Security Updates)
 
-4.0.0 is a security release. We reviewed all of the CMS code by hand and with the latest AI models from OpenAI and Anthropic, the same kind of tools an attacker can now run against any software. That led to 104 security changes to the 3.84 code: fixes for issues someone could use, and hardening, where we found no way to use the code but it now follows a stricter rule. Much of the code was rewritten along the way: more than 1,000 hours of development and testing since 3.84, with automated tests that now run on every change, against the oldest and newest versions of PHP, MySQL and MariaDB we support, and against every major version in between for a release.
+4.0.0 is a security release. We reviewed all of the CMS code by hand and with the latest AI models from OpenAI and Anthropic, the same kind of tools an attacker can now run against any software. That led to 104 security changes to the 3.84 code: fixes for issues someone could use, and hardening, where we found no way to use the code but it now follows a stricter rule. Much of the code was rewritten along the way: more than 1,000 hours of development and testing since 3.84, with contributions from every member of our team. Automated tests now run on every change, against the oldest and newest versions of PHP, MySQL and MariaDB we support, and against every major version in between for a release.
 
 **Requirements:** PHP 8.1+ and MySQL 5.7.32+ (or MariaDB 10.2+).
 
@@ -14,22 +14,22 @@ Before upgrading, read the v4.0.0 section of [UPGRADING.md](UPGRADING.md): it li
 
 - **Security: we recommend every site upgrade.** See Security below
 - **WYSIWYG fields: HTML that could be unsafe is flagged and can't be saved** - the modify page shows the reasons and has a button that removes the flagged HTML. Forms, `data-*` attributes and inline `<svg>` are flagged too
-  - After upgrading, under Admin > Advanced Settings > Security Settings > Content Filtering: add any sites your iframes load from besides YouTube, Vimeo and Google Maps to Allowed embeds, then run "check existing" to list the records affected. Turn off "Prevent saving" if editors need to keep saving them. See [UPGRADING.md](UPGRADING.md)
+  - After upgrading, under `Admin → Advanced Settings → Security Settings → Content Filtering`: add any sites your iframes load from besides YouTube, Vimeo and Google Maps to Allowed embeds, then run "check existing" to list the records affected. Turn off "Prevent saving" if editors need to keep saving them. See [UPGRADING.md](UPGRADING.md)
 - **SVG uploads: files that could run scripts or load anything from outside the file are refused** - the error lists the reasons, and "check existing" under Security Settings lists the SVG files already uploaded. While the check is on, `.svgz` files are refused, and so is every SVG on a server without PHP's `xmlreader` extension
-- **Languages: the admin can be shown in German and Japanese** - pick one under Admin > General Settings > Program Language. French, Spanish, Portuguese and Hebrew went from 5-20% translated to 98% or more
+- **Languages: the admin can be shown in German and Japanese** - pick one under `Admin → General Settings → Program Language`. French, Spanish, Portuguese and Hebrew went from 5-20% translated to 98% or more
 - **Scheduled Tasks: schedules work the same as Linux cron** - `*/15`, a range inside a list (`1-5,10`) and 7 for Sunday now work; before, a task with `*/15` or `1-5,10` never ran. A schedule that sets both a day of the month and a day of the week runs on either day
 
 ### Security
 
 Most of the security issues fixed in 4.0.0 needed a CMS login, or a logged-in user to open a link. On a default install, the most serious kinds (SQL injection and code execution) needed an editor or admin account, or an editor or admin to open a link sent to them. Below are the changes you'll see or may need to act on.
 
-- **Trusted Hosts: the CMS only accepts the domain names you've set** - the Program URL's domain and those under Admin > General Settings > Trusted Hosts. On any other domain, the links and emails the CMS builds use the Program URL's domain, and the admin login and Forgot Password are refused. Most web hosts already turn such requests away, and this covers the servers that don't. Sites on one domain don't need to do anything
+- **Trusted Hosts: the CMS only accepts the domain names you've set** - the Program URL's domain and those under `Admin → General Settings → Trusted Hosts`. On any other domain, the links and emails the CMS builds use the Program URL's domain, and the admin login and Forgot Password are refused. Most web hosts already turn such requests away, and this covers the servers that don't. Sites on one domain don't need to do anything
   - Sites on more than one domain: add each one under Trusted Hosts. See [UPGRADING.md](UPGRADING.md)
   - A site copied to a new domain: add the new domain to `trustedHosts` in the settings file, or install again. See [UPGRADING.md](UPGRADING.md)
   - The first admin page after the upgrade adds the Program URL's domain to Trusted Hosts. When a logged-in admin opens the admin from a new address, the Program URL updates and that domain is added too. A notice and the Audit Log show each change
 - **Admin: a link into the admin from outside the CMS asks before it opens** - a link from an email, a bookmark or a website (your own included) shows a page first, and "I trust this link" opens it. So a link someone sends you can't open admin pages as you without your click. Links to a section or an Admin menu page, and the password reset link, open directly. This replaces the "External link disabled" alert
   - The upgrade turns Check Referer on, including on sites that had it off. See [UPGRADING.md](UPGRADING.md)
-- **Plugins: a link that runs a plugin action asks first** - in the admin or on a website page, it shows a "Run this plugin action?" page, and Continue runs it. So a link someone sends you can't run a plugin action as you without your click. The links on CMS Setup > Plugins run as before
+- **Plugins: a link that runs a plugin action asks first** - in the admin or on a website page, it shows a "Run this plugin action?" page, and Continue runs it. So a link someone sends you can't run a plugin action as you without your click. The links on `CMS Setup → Plugins` run as before
   - A plugin's own links, forms and ajax calls to its actions may need a change. See [UPGRADING.md](UPGRADING.md)
 - **Website pages: a search in the page address skips password fields and fields hidden with Show For** - a filter on one of those fields, in the address or a search form (`?status=active`), is ignored. Before, a visitor could search those fields, and work out a hidden value from which records the search returned
   - A page that relied on such a filter now lists every record. Move the filter into the page's viewer code. See [UPGRADING.md](UPGRADING.md)
@@ -37,26 +37,26 @@ Most of the security issues fixed in 4.0.0 needed a CMS login, or a logged-in us
 - **Website pages: a page with a known unsafe SQL pattern is stopped** - the check runs when custom code calls `saveUpload()` or `mysql_get_query()`. A page that matches shows "This page needs to be updated by the website owner before it can be used." and the Developer Log names the file
   - Sites with their own upload forms: test an upload after the upgrade. See [UPGRADING.md](UPGRADING.md)
 - **A section's view page shows text fields exactly as typed** - HTML in a text field shows as text and doesn't run. Before, a user who could edit a record could add script that ran for anyone who viewed it
-- **CMS Setup > Code Generator: new viewer code shows list values, list labels and category names as text**
+- **`CMS Setup → Code Generator`: new viewer code shows list values, list labels and category names as text**
   - Pages built from code generated by an earlier version: generate the code again, or edit it by hand as [UPGRADING.md](UPGRADING.md) shows
-- **CMS Setup > Code Generator: new RSS feed code encodes each record's title and description**
+- **`CMS Setup → Code Generator`: new RSS feed code encodes each record's title and description**
   - Feeds generated by an earlier version: generate the feed code again. See [UPGRADING.md](UPGRADING.md)
-- **Admin > Backup & Restore: a caution shows for backups saved in the web root** - anyone who knows a backup's address can download it, so download and delete the ones the caution names. New website backups end in 12 random characters
+- **`Admin → Backup & Restore`: a caution shows for backups saved in the web root** - anyone who knows a backup's address can download it, so download and delete the ones the caution names. New website backups end in 12 random characters
 - **Sessions: on some servers, everyone logs in once more after the upgrade**
 
 ### Added
 
 - **New sections number their records in an `id` field instead of `num`** - edit links end in `&id=5`. Existing sections keep `num`, and viewers, categories and the bundled plugins work with both
-- **Admin > Advanced Settings > Audit Log: saving General Settings, Security Settings, Branding or Advanced Settings is logged**, with each old and new value. Passwords and keys show as `***REDACTED***`
-- **Admin > Advanced Settings > Security Settings: Restrict Admin IP Access** sets which IP addresses admins can log in from, separate from Restrict IP Access. Both lists take one IP address or CIDR range per line (IPv4 or IPv6), and `#` starts a comment. The upgrade moves your current list to one IP per line
-- **Admin > General Settings > Server Info: a "Last Patched" line** shows when the server's operating system updates were last installed, so you can see whether your web host is keeping the server up to date. Security updates come out at least once a month, so a well-kept server shows a month or less. The line is red at 90 days or more, or when updates are installed but the server needs a restart. Red isn't always a problem, but it's worth asking your web host
+- **`Admin → Advanced Settings → Audit Log`: saving General Settings, Security Settings, Branding or Advanced Settings is logged**, with each old and new value. Passwords and keys show as `***REDACTED***`
+- **`Admin → Advanced Settings → Security Settings`: Restrict Admin IP Access** sets which IP addresses admins can log in from, separate from Restrict IP Access. Both lists take one IP address or CIDR range per line (IPv4 or IPv6), and `#` starts a comment. The upgrade moves your current list to one IP per line
+- **`Admin → General Settings → Server Info`: a "Last Patched" line** shows when the server's operating system updates were last installed, so you can see whether your web host is keeping the server up to date. Security updates come out at least once a month, so a well-kept server shows a month or less. The line is red at 90 days or more, or when updates are installed but the server needs a restart. Red isn't always a problem, but it's worth asking your web host
 
 ### Changed
 
-- **CMS Setup > Database Editor: erasing an upload field deletes its files** - erasing a whole section still leaves them, so erase its upload fields first
-- **CMS Setup > Database Editor: indexes you added in MySQL yourself are shown and kept** - before, changing a field removed every index on its column
-- **Admin > Backup & Restore: website backups are up to 2x faster** - files that are already compressed (images, video, archives) aren't compressed again
-- **CMS Setup > Plugins: opening the Plugins menu turns off a plugin that needs a newer CMS version**, with a message that names the plugin and the version it needs
+- **`CMS Setup → Database Editor`: erasing an upload field deletes its files** - erasing a whole section still leaves them, so erase its upload fields first
+- **`CMS Setup → Database Editor`: indexes you added in MySQL yourself are shown and kept** - before, changing a field removed every index on its column
+- **`Admin → Backup & Restore`: website backups are up to 2x faster** - files that are already compressed (images, video, archives) aren't compressed again
+- **`CMS Setup → Plugins`: opening the Plugins menu turns off a plugin that needs a newer CMS version**, with a message that names the plugin and the version it needs
 - **Table names must be lowercase** - a table with uppercase letters in its name stops with a "must be lowercase" error. Only custom code or a plugin can have made one
   - Rename the table and its schema file. See [UPGRADING.md](UPGRADING.md)
 
@@ -75,19 +75,19 @@ Most of the security issues fixed in 4.0.0 needed a CMS login, or a logged-in us
   - **List page: a multi-select search field no longer shows an error after a search** - before, the error came back on every later visit
   - **Uploads: uploading many files at once no longer fails with "Unable to remove file"**
 - **Admin menus**
-  - **CMS Setup > Database Editor: Cancel on a confirmation dialog stops the action** - erasing a section, and other links that ask first, could run after clicking Cancel
-  - **Admin > Email Settings: SSL and TLS use the right port when the port is left blank** - before, email failed or timed out
-  - **Admin > General Settings: "convert existing images" to WebP keeps files that share a name** - before, `banner.jpg` and `banner.png` both became `banner.webp` and one of the originals was deleted
-  - **Admin > Backup & Restore: a website backup that didn't finish no longer counts as your latest backup** - it has `-incomplete` in its name, and the website Restore button stays off until a finished backup is newer than your last change
+  - **`CMS Setup → Database Editor`: Cancel on a confirmation dialog stops the action** - erasing a section, and other links that ask first, could run after clicking Cancel
+  - **`Admin → Email Settings`: SSL and TLS use the right port when the port is left blank** - before, email failed or timed out
+  - **`Admin → General Settings`: "convert existing images" to WebP keeps files that share a name** - before, `banner.jpg` and `banner.png` both became `banner.webp` and one of the originals was deleted
+  - **`Admin → Backup & Restore`: a website backup that didn't finish no longer counts as your latest backup** - it has `-incomplete` in its name, and the website Restore button stays off until a finished backup is newer than your last change
   - **Sessions: "Remove empty & expired" no longer logs everyone off** when MySQL's time zone is behind UTC
-- **Admin > Scheduled Tasks**
+- **`Admin → Scheduled Tasks`**
   - **A task that throws an exception no longer stops the tasks after it** - the Scheduled Tasks Log shows "Returned errors"
   - **A task that stops cron.php no longer keeps the tasks after it from running** - after a fatal error or `exit`, the next run starts with the task after it
   - **A run the host stopped is marked "Stopped before finishing" and emailed** - the log row no longer stays at "Running..."
   - **A task scheduled for a set minute no longer runs twice**
   - **A memory or time limit one task sets no longer applies to the tasks after it.** See [UPGRADING.md](UPGRADING.md)
 - **Web hosts with less common settings**
-  - **CMS Setup > Database Editor: a second save no longer undoes the first** on hosts that set `opcache.restrict_api`
+  - **`CMS Setup → Database Editor`: a second save no longer undoes the first** on hosts that set `opcache.restrict_api`
   - **General Settings, Backup & Restore and Server Info: no fatal error on hosts that turn off `disk_free_space()`, `disk_total_space()` or `phpinfo()`**
   - **Admin: a Content-Security-Policy in the website's root `.htaccess` no longer applies in the admin**, where it broke the install page and tabs
   - **API: `/api/` addresses such as `/api/mcp` work on servers that run PHP as CGI or FastCGI** - they returned 404
