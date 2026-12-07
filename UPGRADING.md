@@ -447,7 +447,7 @@ call; one that's passed to `h()` or `htmlencode()`, or written to a log,
 needs no change.
 
 ```bash
-grep -rn --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=developerConsole --exclude='developerConsole.php' --exclude='mcp*.php' 'getMessage()' .
+grep -rn --include='*.php' --exclude-dir=vendor --exclude-dir=lib --exclude-dir=developerConsole --exclude='developerConsole.php' --exclude='mcp*.php' --exclude=api.php --exclude=cron.php 'getMessage()' .
 ```
 
 [zendb-v122]: https://github.com/interactivetools-com/ZenDB/blob/main/UPGRADING.md#v122
