@@ -23,13 +23,17 @@ documentation: https://www.interactivetools.com/docs/
   place of `public_html` below.
 - **`/cmsb/`** - the CMS folder. You can rename it, and use your own name
   wherever these steps say `cmsb`.
+- **`/uploads/`** - where uploaded files are saved. You can rename it too,
+  then set Upload Folder Dir and Upload Folder URL under
+  `Admin → General Settings` to the new name.
 
 ## Steps
 
 1. **Unzip** - unzip the file on your computer.
 2. **Upload** - copy the two folders inside the zip's `webroot` folder to
    your web root:
-
+   - *You can choose other folder names. If you rename `uploads`, set its
+     new name under `Admin → General Settings`.*
    ```text
    webroot/cmsb/     →  public_html/cmsb/
    webroot/uploads/  →  public_html/uploads/
@@ -51,8 +55,11 @@ documentation: https://www.interactivetools.com/docs/
      backup is in `/cmsb/data/backups/`, so it's downloaded with the rest.
 2. **Upload** - copy the files to the new server's web root. In a Website
    Backup zip, they're in its `webroot` folder.
+   - If you moved your data folder (with `data_folder.php`), the zip has it
+     in its `cmsdata` folder. Copy that folder to the new server too, and
+     change the path in `/cmsb/data_folder.php` if it's different there.
 3. **Delete `/cmsb/data/isInstalled.php`** - on the new server. The install
-   page shows again.
+   page shows again. If you moved your data folder, it's in that folder.
 4. **Open the admin** - and fill in the install page.
    - Enter the new server's database details.
    - Choose Restore From Backup, pick the backup file and click Restore.

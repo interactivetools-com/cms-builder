@@ -2,9 +2,9 @@
 
 View this file online: https://github.com/interactivetools-com/cms-builder/blob/main/CHANGELOG.md
 
-## 4.0.0 - 2026-11-30 (Security Updates)
+## 4.0.0 - 2026-12-07 (Security Updates)
 
-4.0.0 is a security release. We reviewed all of the CMS code by hand and with the latest AI models from OpenAI and Anthropic, the same kind of tools an attacker can now run against any software. That led to 104 security changes to the 3.84 code: fixes for issues someone could use, and hardening, where we found no way to use the code but it now follows a stricter rule. Much of the code was rewritten along the way: more than 1,000 hours of development and testing since 3.84, with contributions from every member of our team. Automated tests now run on every change, against the oldest and newest versions of PHP, MySQL and MariaDB we support, and against every major version in between for a release.
+4.0.0 is a security release. We reviewed all of the CMS code by hand and with the latest AI models from OpenAI and Anthropic, the same kind of tools an attacker can now run against any software. That led to 116 security changes to the 3.84 code: fixes for issues someone could use, and hardening, where we found no way to use the code but it now follows a stricter rule. Much of the code was rewritten along the way: more than 1,000 hours of development and testing since 3.84, with contributions from every member of our team. Automated tests now run on every change, against the oldest and newest versions of PHP, MySQL and MariaDB we support, and against every major version in between for a release.
 
 **Requirements:** PHP 8.1+ and MySQL 5.7.32+ (or MariaDB 10.2+).
 
@@ -17,7 +17,7 @@ Before upgrading, read the v4.0.0 section of [UPGRADING.md](UPGRADING.md): it li
   - After upgrading, under `Admin → Advanced Settings → Security Settings → Content Filtering`: add any sites your iframes load from besides YouTube, Vimeo and Google Maps to Allowed embeds, then run "check existing" to list the records affected. Turn off "Prevent saving" if editors need to keep saving them. See [UPGRADING.md](UPGRADING.md)
 - **SVG uploads: files that could run scripts or load anything from outside the file are refused** - the error lists the reasons, and "check existing" under Security Settings lists the SVG files already uploaded. While the check is on, `.svgz` files are refused, and so is every SVG on a server without PHP's `xmlreader` extension
 - **Languages: the admin can be shown in German and Japanese** - pick one under `Admin → General Settings → Program Language`. French, Spanish, Portuguese and Hebrew went from 5-20% translated to 98% or more
-- **Scheduled Tasks: schedules work the same as Linux cron** - `*/15`, a range inside a list (`1-5,10`) and 7 for Sunday now work; before, a task with `*/15` or `1-5,10` never ran. A schedule that sets both a day of the month and a day of the week runs on either day
+- **Scheduled Tasks: schedules work the same as Linux cron** - `*/15`, a range inside a list (`1-5,10`) and 7 for Sunday now work; before, a cron job with `*/15` or `1-5,10` never ran. A schedule that sets both a day of the month and a day of the week runs on either day
 
 ### Security
 
@@ -46,25 +46,28 @@ Most of the security issues fixed in 4.0.0 needed a CMS login, or a logged-in us
 
 ### Added
 
-- **New sections number their records in an `id` field instead of `num`** - edit links end in `&id=5`. Existing sections keep `num`, and viewers, categories and the bundled plugins work with both
+- **New sections number their records in an `id` field instead of `num`** - edit links end in `&id=5`. Existing sections keep `num`, and viewers, categories and the bundled plugins work with both. In viewer code copied from an older section to a new one, change `num` to `id`
 - **`Admin → Advanced Settings → Audit Log`: saving General Settings, Security Settings, Branding or Advanced Settings is logged**, with each old and new value. Passwords and keys show as `***REDACTED***`
 - **`Admin → Advanced Settings → Security Settings`: Restrict Admin IP Access** sets which IP addresses admins can log in from, separate from Restrict IP Access. Both lists take one IP address or CIDR range per line (IPv4 or IPv6), and `#` starts a comment. The upgrade moves your current list to one IP per line
 - **`Admin → General Settings → Server Info`: a "Last Patched" line** shows when the server's operating system updates were last installed, so you can see whether your web host is keeping the server up to date. Security updates come out at least once a month, so a well-kept server shows a month or less. The line is red at 90 days or more, or when updates are installed but the server needs a restart. Red isn't always a problem, but it's worth asking your web host
 
 ### Changed
 
+- **A section's view page shows WYSIWYG content in a frame of its own** - styles and unclosed tags in the content no longer change the page around it, and links in it open in a new tab. When you print a view page, long WYSIWYG content can be cut off
+- **A WYSIWYG field in a section's List Page Fields shows its content, not its HTML source** - images and formatting show in the list, in a box up to 150 pixels tall that scrolls when the content is longer. To show text only, list a different field
+- **Outgoing Mail: a logged message opens on its view page, and Modify is off** - saving a message through the editor rewrote its HTML, so the log no longer showed what was sent
+- **Deprecation notices from PHP and the CMS are no longer shown to website visitors** - they're saved in the Developer Log, and shown on the page only to a logged-in admin with Admin Error View on. Under `Admin → Advanced Settings → Security Settings`, "Hide Deprecation Notices" is now "Log deprecation notices", and the upgrade turns it on for every site. See [UPGRADING.md](UPGRADING.md)
 - **`CMS Setup → Database Editor`: erasing an upload field deletes its files** - erasing a whole section still leaves them, so erase its upload fields first
 - **`CMS Setup → Database Editor`: indexes you added in MySQL yourself are shown and kept** - before, changing a field removed every index on its column
-- **`Admin → Backup & Restore`: website backups are up to 2x faster** - files that are already compressed (images, video, archives) aren't compressed again
-- **`CMS Setup → Plugins`: opening the Plugins menu turns off a plugin that needs a newer CMS version**, with a message that names the plugin and the version it needs
-- **Table names must be lowercase** - a table with uppercase letters in its name stops with a "must be lowercase" error. Only custom code or a plugin can have made one
-  - Rename the table and its schema file. See [UPGRADING.md](UPGRADING.md)
+- **`Admin → Backup & Restore`: website backups are up to 2x faster, and website restores up to 70x faster on Linux (15x on Windows)**
+- **Forgot Password: only the newest reset link works** - asking for a second reset email ends the link in the first. Each link works for 24 hours
 
 ### Removed
 
-- **SEO URLs: links with name-value pairs in the path no longer filter** - `list.php/category-News/page-2/`, the link style the `useSeoUrls` viewer option made, now shows page 1 with every record. Record links such as `detail.php/title-123/` still work
+- **Table names must be lowercase** - a table with uppercase letters in its name stops with a "must be lowercase" error. Only custom code or a plugin can have made one. See [UPGRADING.md](UPGRADING.md)
+- **SEO URLs: links with name-value pairs in the path no longer filter** - `list.php/category-News/page-2/`, the link style the `useSeoUrls` viewer option made, now shows page 1 with every record. Record links such as `detail.php/title-123/` still work, and the option itself is ignored
   - Change those links to the query string form: `list.php?category=News&page=2`. See [UPGRADING.md](UPGRADING.md)
-- **The old, undocumented `dateCalendar` field type is removed** - a section with a field of this type stops with an error. See [UPGRADING.md](UPGRADING.md)
+- **Language Developer Mode is removed** - the `Admin → General Settings` checkbox that added new strings to the language files. To add a string by hand, see `lib/languages/how_to_add_languages.txt`
 
 ### Fixed
 
@@ -80,12 +83,12 @@ Most of the security issues fixed in 4.0.0 needed a CMS login, or a logged-in us
   - **`Admin → General Settings`: "convert existing images" to WebP keeps files that share a name** - before, `banner.jpg` and `banner.png` both became `banner.webp` and one of the originals was deleted
   - **`Admin → Backup & Restore`: a website backup that didn't finish no longer counts as your latest backup** - it has `-incomplete` in its name, and the website Restore button stays off until a finished backup is newer than your last change
   - **Sessions: "Remove empty & expired" no longer logs everyone off** when MySQL's time zone is behind UTC
-- **`Admin → Scheduled Tasks`**
-  - **A task that throws an exception no longer stops the tasks after it** - the Scheduled Tasks Log shows "Returned errors"
-  - **A task that stops cron.php no longer keeps the tasks after it from running** - after a fatal error or `exit`, the next run starts with the task after it
+- **`Admin → Scheduled Tasks` (cron jobs)**
+  - **A cron job that throws an exception no longer stops the cron jobs after it** - the Scheduled Tasks Log shows "Returned errors"
+  - **A cron job that stops cron.php no longer keeps the cron jobs after it from running** - after a fatal error or `exit`, the next run starts with the cron job after it
   - **A run the host stopped is marked "Stopped before finishing" and emailed** - the log row no longer stays at "Running..."
-  - **A task scheduled for a set minute no longer runs twice**
-  - **A memory or time limit one task sets no longer applies to the tasks after it.** See [UPGRADING.md](UPGRADING.md)
+  - **A cron job scheduled for a set minute no longer runs twice**
+  - **A memory or time limit one cron job sets no longer applies to the cron jobs after it**
 - **Web hosts with less common settings**
   - **`CMS Setup → Database Editor`: a second save no longer undoes the first** on hosts that set `opcache.restrict_api`
   - **General Settings, Backup & Restore and Server Info: no fatal error on hosts that turn off `disk_free_space()`, `disk_total_space()` or `phpinfo()`**
@@ -96,16 +99,13 @@ Most of the security issues fixed in 4.0.0 needed a CMS login, or a logged-in us
 ### For Programmers
 
 - **`getRecords()` no longer returns password fields, or fields named `password`** - code that reads one, such as a site's own login page, has to pass `'includePasswordFields' => true`. See [UPGRADING.md](UPGRADING.md)
-- **`request()` takes no second argument and never returns an array** - a field sent as an array (`name[]`) stops the page with a 400 status. Use `requestArray()` for those fields. See [UPGRADING.md](UPGRADING.md)
-- **The `useSeoUrls` viewer option is removed** - a viewer that passes it stops with "Unknown option", so delete that line. See [UPGRADING.md](UPGRADING.md)
-- **`whereRecordNumberInUrl()` returns `` `_rowid` = '123' `` where it returned `num = '123'`** - `_rowid` is MySQL's name for a table's primary key (`num` or `id`). Code that passes it to `getRecords()` needs no changes. A hand-written JOIN may need the table name in front of `_rowid`. See [UPGRADING.md](UPGRADING.md)
 - **`mysql_insert()` and `mysql_update()` send values as quoted strings again** - this fixes the wrong ENUM values and "cannot be null" errors that started in 3.83
-- **`alert()`, `notice()`, `success()` and `warning()` no longer accept JavaScript.** See [UPGRADING.md](UPGRADING.md)
-- **A failed form token, POST or referer check returns an HTTP error status** - 400, 403, 405 or 413 instead of 200. Only a failed form token (403) is logged, so bots no longer fill the error log
-- **Settings file: new `mysql.tableCollation` setting** - default `utf8mb4_unicode_ci`, used for tables the CMS creates or converts to utf8mb4. A restore now makes every table utf8mb4 with it, so backups with older utf8 tables and a `utf8_bin` column now restore. Existing tables aren't converted, and no admin page sets it
-- **Plugins can have their own translations again: new `addTranslations()` function.** A plugin with a `languages` folder calls `addTranslations(__DIR__ . '/languages')`. With `override: true` its wording replaces the CMS's, so a site can keep its own translations in a plugin that an upgrade doesn't replace. See `lib/languages/how_to_add_languages.txt`
-- **Sessions: the CMS no longer changes PHP's `session.serialize_handler` setting**, following PHP's guidance for CVE-2026-115560, a security issue in PHP itself
-- **Libraries: ZenDB 1.2.1, SmartArray 3.0.0 and SmartString 3.0.0** - code that calls `DB::` or uses SmartArray and SmartString values may need changes. Code Generator viewer code doesn't use them. See [UPGRADING.md](UPGRADING.md)
+- **Exception messages are plain text** - `->orThrow()` and the CMS's own functions no longer HTML-encode their messages. Code that prints `$e->getMessage()` into a page has to encode it with `h()`. See [UPGRADING.md](UPGRADING.md)
+- **Libraries: ZenDB 1.2.2, SmartArray 3.0.1 and SmartString 3.0.1** - code that calls `DB::` or uses SmartArray and SmartString values may need changes. Code Generator viewer code doesn't use them. See [UPGRADING.md](UPGRADING.md)
+- **Plugins can have their own translations: new `Plugin::addLanguages()` method** - a plugin with a `languages` folder calls `Plugin::addLanguages(__DIR__)`. See `lib/languages/how_to_add_languages.txt`
+- **Alerts: the CSS adds the icon** - a plugin alert that prints its own `<i>` icon now shows two, so remove the tag
+- **Plugins: a hook can run for one section only** - `Plugin::on('record_postsave:news', $fn)` runs `$fn` on the `news` section's admin pages only
+- **MCP server: the `listTables` and `settings` tools are now `cmsTables` and `cmsSettings`**, and `cmsApiPublic`, `cmsApiSearch`, `cmsSignature` and the `ApiCatalog` class are removed
 
 ---
 
