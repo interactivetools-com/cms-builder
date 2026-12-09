@@ -2,7 +2,7 @@
 
 View this file online: https://github.com/interactivetools-com/cms-builder/blob/main/CHANGELOG.md
 
-## 4.0.0 - 2026-12-07 (Security Updates)
+## 4.0.0 - 2026-12-08 (Security Updates)
 
 4.0.0 is a security release. We reviewed all of the CMS code by hand and with the latest AI models from OpenAI and Anthropic, the same kind of tools an attacker can now run against any software. That led to 116 security changes to the 3.84 code: fixes for issues someone could use, and hardening, where we found no way to use the code but it now follows a stricter rule. Much of the code was rewritten along the way: more than 1,000 hours of development and testing since 3.84, with contributions from every member of our team. Automated tests now run on every change, against the oldest and newest versions of PHP, MySQL and MariaDB we support, and against every major version in between for a release.
 
